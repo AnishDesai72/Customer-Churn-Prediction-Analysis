@@ -1,0 +1,49 @@
+{
+  "best_model_name": "Random Forest",
+  "numeric_features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "avg_monthly_spend",
+    "charge_ratio",
+    "num_addon_services",
+    "has_auto_payment",
+    "is_month_to_month",
+    "has_family_ties"
+  ],
+  "categorical_features": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "tenure_group"
+  ],
+  "risk_thresholds": {
+    "low_max": 0.35,
+    "high_min": 0.65
+  },
+  "test_metrics": {
+    "Model": "Random Forest",
+    "CV_ROC_AUC": 0.8461837364483868,
+    "CV_Recall": 0.7357859531772576,
+    "Accuracy": 0.7686302342086586,
+    "Precision": 0.546875,
+    "Recall": 0.7486631016042781,
+    "F1-Score": 0.6320541760722348,
+    "ROC-AUC": 0.842816915962696
+  },
+  "train_rows": 5634,
+  "test_rows": 1409
+}
