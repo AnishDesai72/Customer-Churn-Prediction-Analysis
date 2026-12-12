@@ -17,11 +17,20 @@ from src.preprocessing import (
 
 @lru_cache(maxsize=2)
 def load_model(model_path: Path = BEST_MODEL_PATH):
-    """Load and cache the trained scikit-learn/XGBoost churn pipeline."""
-    if not model_path.exists():
-        raise FileNotFoundError(
-            f"Trained model not found at {model_path}. Run `python -m src.train_models` first."
-        )
+    """Load and cache the trained scikit-learn/XGBoost churn pipeline.
+
+    If loading the serialized artifact fails (e.g. Python/scikit-learn version
+    mismatch on Streamlit Cloud), retrain and save the model automatically.
+    """
+    if model_path.exists():
+        try:
+            return joblib.load(model_path)
+        except Exception:
+            pass
+
+    from src.train_models import train_and_evaluate
+
+    train_and_evaluate()
     return joblib.load(model_path)
 
 
